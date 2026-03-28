@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio Física — 2º Bachillerato</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #0f1318;
+    --border: #1e2430;
+    --accent-mas: #4ef0c0;
+    --accent-ond: #a07ef0;
+    --text: #dce8f0;
+    --muted: #6a7f90;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+  }
+
+  canvas#bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    max-width: 1000px;
+    width: 100%;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .tag::before, .tag::after {
+    content: '';
+    height: 1px;
+    width: 40px;
+    background: var(--border);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 4rem;
+    font-weight: 300;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3rem 2.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.3s;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .card.mas::before {
+    background: radial-gradient(ellipse at 30% 50%, rgba(78,240,192,0.08) 0%, transparent 70%);
+  }
+
+  .card.ond::before {
+    background: radial-gradient(ellipse at 70% 50%, rgba(160,126,240,0.08) 0%, transparent 70%);
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card.mas:hover { border-color: var(--accent-mas); }
+  .card.ond:hover { border-color: var(--accent-ond); }
+
+  .card-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .card.mas .card-number { color: var(--accent-mas); }
+  .card.ond .card-number { color: var(--accent-ond); }
+
+  .card-canvas {
+    width: 100%;
+    height: 100px;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-align: left;
+    line-height: 1.6;
+  }
+
+  .card-topics {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .topic-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .card.mas .topic-tag {
+    background: rgba(78,240,192,0.08);
+    border: 1px solid rgba(78,240,192,0.2);
+    color: var(--accent-mas);
+  }
+
+  .card.ond .topic-tag {
+    background: rgba(160,126,240,0.08);
+    border: 1px solid rgba(160,126,240,0.2);
+    color: var(--accent-ond);
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    font-size: 1.2rem;
+    opacity: 0.3;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  .card.mas .card-arrow { color: var(--accent-mas); }
+  .card.ond .card-arrow { color: var(--accent-ond); }
+
+  footer-note {
+    display: block;
+    margin-top: 3rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    h1 { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+  <div class="tag">Física · 2º Bachillerato · 2025–2026</div>
+  <h1>Portafolio<br><em style="font-style:italic; color:#8080b0">de Física</em></h1>
+  <p class="subtitle">Selecciona el bloque temático que quieres estudiar</p>
+
+  <div class="cards">
+    <!-- MAS -->
+    <a class="card mas" href="mas.html">
+      <div class="card-number">Bloque I · Vibraciones</div>
+      <canvas class="card-canvas" id="canvas-mas"></canvas>
+      <h2>Movimiento Armónico Simple</h2>
+      <p>Cinemática, dinámica y energía del oscilador armónico. Muelle, péndulo y ejemplos físicos.</p>
+      <div class="card-topics">
+        <span class="topic-tag">Cinemática</span>
+        <span class="topic-tag">Dinámica</span>
+        <span class="topic-tag">Energía</span>
+        <span class="topic-tag">Péndulo</span>
+        <span class="topic-tag">Muelle</span>
+        <span class="topic-tag">Fase</span>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <!-- Ondas -->
+    <a class="card ond" href="ondulatorio.html">
+      <div class="card-number">Bloque II · Ondas</div>
+      <canvas class="card-canvas" id="canvas-ond"></canvas>
+      <h2>Movimiento Ondulatorio</h2>
+      <p>Tipos de ondas, ecuación de onda, energía, intensidad y fenómenos: reflexión, refracción, difracción y sonido.</p>
+      <div class="card-topics">
+        <span class="topic-tag">Ondas armónicas</span>
+        <span class="topic-tag">Huygens</span>
+        <span class="topic-tag">Reflexión</span>
+        <span class="topic-tag">Refracción</span>
+        <span class="topic-tag">Sonido</span>
+        <span class="topic-tag">Decibelios</span>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+  </div>
+
+  <footer-note>Ángel González · Física 2º Bachillerato · Bloque C — Vibraciones y Ondas</footer-note>
+</div>
+
+<script>
+// ── Background animated waves ──────────────────────────────────────────
+const bg = document.getElementById('bg');
+const bgCtx = bg.getContext('2d');
+let bgT = 0;
+
+function resizeBg() {
+  bg.width = window.innerWidth;
+  bg.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeBg);
+resizeBg();
+
+function drawBg() {
+  bgCtx.clearRect(0, 0, bg.width, bg.height);
+  const W = bg.width, H = bg.height;
+
+  // MAS oscillator — left side
+  bgCtx.strokeStyle = 'rgba(78,240,192,0.3)';
+  bgCtx.lineWidth = 1.5;
+  bgCtx.beginPath();
+  for (let x = 0; x < W * 0.55; x++) {
+    const y = H * 0.5 + 60 * Math.cos(x * 0.018 - bgT * 0.5);
+    x === 0 ? bgCtx.moveTo(x, y) : bgCtx.lineTo(x, y);
+  }
+  bgCtx.stroke();
+
+  // Wave — right side
+  bgCtx.strokeStyle = 'rgba(160,126,240,0.3)';
+  bgCtx.lineWidth = 1.5;
+  bgCtx.beginPath();
+  for (let x = W * 0.45; x < W; x++) {
+    const phase = (x - W * 0.45) * 0.025 - bgT * 0.8;
+    const y = H * 0.5 + 60 * Math.sin(phase);
+    x === Math.floor(W * 0.45) ? bgCtx.moveTo(x, y) : bgCtx.lineTo(x, y);
+  }
+  bgCtx.stroke();
+
+  bgT += 0.02;
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ── Card canvas MAS ────────────────────────────────────────────────────
+(function() {
+  const c = document.getElementById('canvas-mas');
+  const ctx = c.getContext('2d');
+  let t = 0;
+
+  function resize() {
+    c.width = c.offsetWidth * devicePixelRatio;
+    c.height = c.offsetHeight * devicePixelRatio;
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+  }
+  resize();
+  const W = c.offsetWidth, H = c.offsetHeight;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const cy = H / 2, A = H * 0.38;
+
+    // Axis
+    ctx.strokeStyle = 'rgba(78,240,192,0.15)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
+
+    // x(t) wave
+    ctx.strokeStyle = 'rgba(78,240,192,0.9)';
+    ctx.lineWidth = 2;
+    ctx.shadowColor = '#4ef0c0';
+    ctx.shadowBlur = 6;
+    ctx.beginPath();
+    for (let x = 0; x < W; x++) {
+      const phase = (x / W) * 4 * Math.PI - t;
+      const y = cy - A * Math.cos(phase);
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Moving dot
+    const dotX = (((t / (4 * Math.PI)) % 1) * W + W) % W;
+    const dotY = cy - A * Math.cos((dotX / W) * 4 * Math.PI - t);
+    ctx.fillStyle = '#4ef0c0';
+    ctx.beginPath(); ctx.arc(dotX, dotY, 5, 0, Math.PI * 2); ctx.fill();
+
+    t += 0.025;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── Card canvas ONDAS ──────────────────────────────────────────────────
+(function() {
+  const c = document.getElementById('canvas-ond');
+  const ctx = c.getContext('2d');
+  let t = 0;
+
+  function resize() {
+    c.width = c.offsetWidth * devicePixelRatio;
+    c.height = c.offsetHeight * devicePixelRatio;
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+  }
+  resize();
+  const W = c.offsetWidth, H = c.offsetHeight;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Multiple wave fronts (circular)
+    const cx = W * 0.2, cy = H / 2;
+    const maxR = Math.max(W, H) * 0.9;
+    const speed = 30;
+    const numWaves = 5;
+
+    for (let i = 0; i < numWaves; i++) {
+      const r = ((t * speed + i * (maxR / numWaves)) % maxR);
+      const alpha = 1 - r / maxR;
+      ctx.strokeStyle = `rgba(160,126,240,${alpha * 0.7})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2);
+      ctx.stroke();
+    }
+
+    // Traveling wave on right
+    const waveX0 = W * 0.32;
+    ctx.strokeStyle = 'rgba(160,126,240,0.9)';
+    ctx.lineWidth = 2;
+    ctx.shadowColor = '#a07ef0';
+    ctx.shadowBlur = 6;
+    ctx.beginPath();
+    for (let x = waveX0; x < W; x++) {
+      const phase = (x - waveX0) * 0.04 - t * 1.5;
+      const amp = H * 0.35 * Math.exp(-(x - waveX0) / (W * 0.5));
+      const y = cy - amp * Math.sin(phase);
+      x === waveX0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Foco
+    ctx.fillStyle = '#a07ef0';
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+
+    t += 0.02;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio — Movimiento Ondulatorio | 2º Bachillerato</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0c0f14;
+    --surface: #111520;
+    --border: #1a2035;
+    --accent: #a07ef0;
+    --accent2: #f0c040;
+    --accent3: #60c8f0;
+    --text: #d8e0f0;
+    --muted: #5a6a80;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(160,126,240,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(160,126,240,0.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none; z-index: 0;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(10,12,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-brand { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--accent); letter-spacing:0.15em; text-transform:uppercase; }
+
+  .nav-links { display:flex; gap:1.8rem; list-style:none; }
+  .nav-links a { font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--muted); text-decoration:none; letter-spacing:0.1em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--accent); }
+  .nav-links a.home { color: rgba(160,126,240,0.6); }
+  .nav-links a.home:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position:relative; min-height:100vh;
+    display:flex; align-items:center;
+    padding:8rem 4rem 4rem; overflow:hidden;
+  }
+
+  .hero-content { position:relative; z-index:2; max-width:680px; }
+
+  .hero-tag {
+    font-family:'DM Mono',monospace; font-size:0.65rem;
+    color:var(--accent); letter-spacing:0.2em; text-transform:uppercase;
+    margin-bottom:1.5rem; display:flex; align-items:center; gap:0.8rem;
+  }
+  .hero-tag::before { content:''; width:40px; height:1px; background:var(--accent); }
+
+  h1 { font-family:'Playfair Display',serif; font-size:clamp(3rem,7vw,6rem); font-weight:900; line-height:1.0; color:var(--white); margin-bottom:1rem; }
+  h1 em { font-style:italic; color:var(--accent); }
+
+  .hero-sub { font-size:1.05rem; color:var(--muted); margin-bottom:2.5rem; font-weight:300; max-width:500px; }
+
+  .hero-meta { display:flex; gap:2rem; font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; }
+  .hero-meta span { color:var(--accent); display:block; font-size:0.85rem; font-family:'Crimson Pro',serif; }
+
+  #hero-canvas { position:absolute; right:0; top:0; width:55%; height:100%; opacity:0.65; }
+
+  /* ─── SECTIONS ─── */
+  section { position:relative; z-index:1; padding:5rem 4rem; border-top:1px solid var(--border); }
+
+  .section-number { font-family:'DM Mono',monospace; font-size:0.6rem; color:var(--accent); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.5rem; }
+
+  h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:700; color:var(--white); margin-bottom:1.5rem; line-height:1.15; }
+  h3 { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--accent); margin-bottom:0.7rem; margin-top:2rem; }
+
+  p { margin-bottom:1rem; color:var(--text); }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+  .three-col { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:2rem; }
+
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:1.8rem; position:relative; transition:border-color 0.3s,transform 0.3s; }
+  .card:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .card-icon { font-size:2rem; margin-bottom:1rem; display:block; }
+  .card h3 { margin-top:0; }
+  .card p { font-size:0.95rem; color:var(--muted); margin-bottom:0; }
+
+  .formula-block { background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--accent); padding:1.5rem 2rem; margin:1.5rem 0; border-radius:0 4px 4px 0; font-family:'DM Mono',monospace; font-size:0.88rem; }
+  .formula-block .formula-label { font-size:0.6rem; color:var(--accent); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.5rem; }
+  .formula-block .formula-main { font-size:1.05rem; color:var(--white); margin-bottom:0.3rem; }
+  .formula-block .formula-desc { font-family:'Crimson Pro',serif; font-size:0.85rem; color:var(--muted); font-style:italic; }
+  .formula-block .formula-yellow { border-left-color: var(--accent2); }
+
+  .data-table { width:100%; border-collapse:collapse; font-family:'DM Mono',monospace; font-size:0.78rem; margin:1.5rem 0; }
+  .data-table th { background:var(--surface); color:var(--accent); padding:0.8rem 1rem; text-align:left; letter-spacing:0.1em; text-transform:uppercase; font-size:0.62rem; border-bottom:1px solid var(--border); }
+  .data-table td { padding:0.75rem 1rem; border-bottom:1px solid var(--border); color:var(--text); }
+  .data-table tr:hover td { background:var(--surface); }
+  .formula-cell { color:var(--accent2); }
+  .unit-cell { color:var(--muted); font-style:italic; font-family:'Crimson Pro',serif; font-size:0.9rem; }
+
+  .canvas-wrap { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:1.5rem; margin:1.5rem 0; }
+  .canvas-wrap canvas { width:100%; display:block; border-radius:2px; }
+  .canvas-label { font-family:'DM Mono',monospace; font-size:0.6rem; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; margin-top:0.7rem; text-align:center; }
+
+  .highlight { background:linear-gradient(135deg,rgba(160,126,240,0.08),rgba(160,126,240,0.02)); border:1px solid rgba(160,126,240,0.25); border-radius:4px; padding:1.5rem 2rem; margin:1.5rem 0; }
+  .highlight p { margin-bottom:0; }
+
+  .warning { background:linear-gradient(135deg,rgba(240,192,64,0.08),transparent); border:1px solid rgba(240,192,64,0.25); border-radius:4px; padding:1.2rem 1.8rem; margin:1.5rem 0; font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--accent2); }
+  .warning::before { content:'⚠ '; }
+
+  .divider { height:1px; background:linear-gradient(90deg,var(--accent),transparent); margin:2rem 0; width:120px; }
+
+  .badge { display:inline-block; background:rgba(160,126,240,0.12); border:1px solid rgba(160,126,240,0.3); color:var(--accent); font-family:'DM Mono',monospace; font-size:0.63rem; padding:0.2rem 0.6rem; border-radius:2px; letter-spacing:0.08em; text-transform:uppercase; margin-right:0.4rem; }
+  .badge-yellow { background:rgba(240,192,64,0.12); border-color:rgba(240,192,64,0.3); color:var(--accent2); }
+  .badge-blue { background:rgba(96,200,240,0.12); border-color:rgba(96,200,240,0.3); color:var(--accent3); }
+
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease,transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  footer { border-top:1px solid var(--border); padding:2.5rem 4rem; display:flex; justify-content:space-between; align-items:center; font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; z-index:1; position:relative; }
+  footer a { color:var(--accent); text-decoration:none; }
+
+  @media (max-width:768px) {
+    nav { padding:1rem; }
+    .nav-links { display:none; }
+    section { padding:3rem 1.5rem; }
+    .hero { padding:7rem 1.5rem 3rem; }
+    .two-col,.three-col { grid-template-columns:1fr; gap:1.5rem; }
+    #hero-canvas { display:none; }
+    footer { flex-direction:column; gap:1rem; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Ondas · Física · 2º Bach</div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="home">← Inicio</a></li>
+    <li><a href="#definicion">Definición</a></li>
+    <li><a href="#propagacion">Propagación</a></li>
+    <li><a href="#armonicas">Armónicas</a></li>
+    <li><a href="#energia">Energía</a></li>
+    <li><a href="#fenomenos">Fenómenos</a></li>
+    <li><a href="#sonido">Sonido</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Ángel González · Física 2º Bachillerato · Bloque C · 2025–2026</div>
+    <h1>Movimiento<br><em>Ondula</em>torio</h1>
+    <p class="hero-sub">Propagación de perturbaciones, ondas armónicas, energía, fenómenos y el sonido.</p>
+    <div class="hero-meta">
+      <div><span>y(x,t) = A·sen(ωt−kx)</span>Ecuación de onda</div>
+      <div><span>v = λ/T = λf</span>Velocidad de propagación</div>
+      <div><span>β = 10·log(I/I₀)</span>Nivel sonoro (dB)</div>
+    </div>
+  </div>
+  <canvas id="hero-canvas"></canvas>
+</div>
+
+<!-- 1. DEFINICIÓN -->
+<section id="definicion">
+  <div class="reveal">
+    <div class="section-number">01 — Definición</div>
+    <h2>¿Qué es una Onda?</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="reveal">
+      <p>Un <strong>movimiento ondulatorio</strong> es la propagación de una perturbación de alguna magnitud física a través del espacio. A la perturbación se le denomina <strong>onda</strong>.</p>
+      <p>En un movimiento ondulatorio <strong>no hay transporte de materia</strong>, pero sí de energía. Las ondas materiales también transportan momento lineal.</p>
+      <div class="highlight">
+        <p>💡 En todo movimiento ondulatorio existe: una perturbación inicial desde un <strong>foco emisor</strong>, una <strong>transmisión de energía</strong> y un <strong>retraso</strong> entre la perturbación y los puntos más alejados.</p>
+      </div>
+      <p>Se llama <strong>pulso de onda</strong> a la sacudida original. Varias sacudidas originan un <strong>tren de ondas</strong>. La onda que se propaga se llama <strong>onda viajera</strong>, a diferencia de las <strong>ondas estacionarias</strong> (cuerdas de guitarra).</p>
+    </div>
+
+    <div class="reveal">
+      <h3>Clasificación de las ondas</h3>
+
+      <h3 style="font-size:1rem; color:var(--accent2); margin-top:1rem">Según dimensiones de propagación</h3>
+      <div class="three-col" style="margin-top:0.8rem; gap:0.8rem">
+        <div class="card" style="padding:1rem; text-align:center">
+          <div style="font-size:1.5rem; margin-bottom:0.4rem">〰️</div>
+          <span class="badge" style="display:block; margin-bottom:0.3rem; font-size:0.55rem">1D</span>
+          <p style="font-size:0.8rem; margin:0">Cuerda</p>
+        </div>
+        <div class="card" style="padding:1rem; text-align:center">
+          <div style="font-size:1.5rem; margin-bottom:0.4rem">💧</div>
+          <span class="badge" style="display:block; margin-bottom:0.3rem; font-size:0.55rem">2D</span>
+          <p style="font-size:0.8rem; margin:0">Agua</p>
+        </div>
+        <div class="card" style="padding:1rem; text-align:center">
+          <div style="font-size:1.5rem; margin-bottom:0.4rem">🔊</div>
+          <span class="badge" style="display:block; margin-bottom:0.3rem; font-size:0.55rem">3D</span>
+          <p style="font-size:0.8rem; margin:0">Luz, sonido</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1rem; color:var(--accent2); margin-top:1.5rem">Según dirección de vibración</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-top:0.8rem">
+        <div class="card" style="padding:1rem">
+          <span class="badge" style="margin-bottom:0.4rem; display:inline-block">Longitudinal</span>
+          <p style="font-size:0.82rem; margin:0; color:var(--muted)">Vibración ∥ propagación. Ej: sonido, ondas P sísmicas.</p>
+        </div>
+        <div class="card" style="padding:1rem">
+          <span class="badge-blue badge" style="margin-bottom:0.4rem; display:inline-block">Transversal</span>
+          <p style="font-size:0.82rem; margin:0; color:var(--muted)">Vibración ⊥ propagación. Ej: luz, cuerda, ondas S sísmicas.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1rem; color:var(--accent2); margin-top:1.5rem">Según naturaleza</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-top:0.8rem">
+        <div class="card" style="padding:1rem">
+          <span class="badge" style="margin-bottom:0.4rem; display:inline-block">Mecánicas</span>
+          <p style="font-size:0.82rem; margin:0; color:var(--muted)">Necesitan medio material. Ej: sonido, guitarra, sísmicas.</p>
+        </div>
+        <div class="card" style="padding:1rem">
+          <span class="badge-blue badge" style="margin-bottom:0.4rem; display:inline-block">Electromagnéticas</span>
+          <p style="font-size:0.82rem; margin:0; color:var(--muted)">No necesitan medio. Ej: luz, radio, rayos X, microondas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="canvas-wrap">
+      <canvas id="types-canvas" height="130"></canvas>
+      <div class="canvas-label">Comparación: onda longitudinal (izquierda) vs. onda transversal (derecha)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PROPAGACIÓN -->
+<section id="propagacion">
+  <div class="reveal">
+    <div class="section-number">02 — Propagación</div>
+    <h2>Velocidad de Propagación</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="reveal">
+      <p>La <strong>velocidad de propagación</strong> es la distancia transmitida dividida entre el tiempo empleado. Depende de las propiedades del medio (<em>elasticidad y rigidez</em>). Si el medio es homogéneo, la velocidad es constante.</p>
+
+      <table class="data-table">
+        <thead><tr><th>Tipo de onda</th><th>Ecuación</th><th>Magnitudes clave</th></tr></thead>
+        <tbody>
+          <tr><td>Transversal en cuerda</td><td class="formula-cell">v = √(T/μ)</td><td class="unit-cell">T: tensión, μ: masa/longitud</td></tr>
+          <tr><td>Longitudinal en muelle</td><td class="formula-cell">v = L·√(k/m)</td><td class="unit-cell">L: longitud, k: cte. elástica</td></tr>
+          <tr><td>Longitudinal en sólido</td><td class="formula-cell">v = √(γ/ρ)</td><td class="unit-cell">γ: Módulo de Young, ρ: densidad</td></tr>
+          <tr><td>Sonido en gas</td><td class="formula-cell">v = √(γ·R·T/M)</td><td class="unit-cell">γ=1.4 aire, T: temperatura (K)</td></tr>
+          <tr><td>Electromagnética</td><td class="formula-cell">v = 1/√(μ·ε)</td><td class="unit-cell">μ: permeabilidad, ε: permitividad</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight">
+        <p>En el vacío las ondas electromagnéticas viajan a <strong>c = 3×10⁸ m/s</strong>.</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="canvas-wrap">
+        <canvas id="wave-travel-canvas" height="220"></canvas>
+        <div class="canvas-label">Onda viajera — la perturbación se propaga sin mover la materia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ONDAS ARMÓNICAS -->
+<section id="armonicas">
+  <div class="reveal">
+    <div class="section-number">03 — Ondas Armónicas</div>
+    <h2>Expresión Matemática<br>y Doble Periodicidad</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="reveal">
+      <p>Una onda es <strong>armónica</strong> si su origen es una perturbación periódica mediante un MAS. Se expresa mediante seno o coseno, con <strong>dos variables independientes</strong>: posición <em>x</em> y tiempo <em>t</em>.</p>
+
+      <div class="formula-block">
+        <div class="formula-label">Ecuación general de onda armónica</div>
+        <div class="formula-main">y(x,t) = A·sen(ωt ± kx + φ₀)</div>
+        <div class="formula-desc">− si avanza en +x &nbsp;|&nbsp; + si avanza en −x</div>
+      </div>
+
+      <div class="formula-block">
+        <div class="formula-label">Formas equivalentes — sentido positivo</div>
+        <div class="formula-main">y = A·sen(ωt − kx + φ₀)</div>
+        <div class="formula-main" style="font-size:0.9rem; color:var(--muted)">y = A·sen[2π(t/T − x/λ)]</div>
+      </div>
+
+      <h3>Magnitudes características</h3>
+      <table class="data-table">
+        <thead><tr><th>Magnitud</th><th>Símbolo</th><th>Fórmula</th><th>Unidad</th></tr></thead>
+        <tbody>
+          <tr><td>Amplitud</td><td>A</td><td class="formula-cell">—</td><td class="unit-cell">m</td></tr>
+          <tr><td>Periodo</td><td>T</td><td class="formula-cell">T = 1/f</td><td class="unit-cell">s</td></tr>
+          <tr><td>Frecuencia</td><td>f</td><td class="formula-cell">f = 1/T</td><td class="unit-cell">Hz</td></tr>
+          <tr><td>Frec. angular</td><td>ω</td><td class="formula-cell">ω = 2π/T = 2πf</td><td class="unit-cell">rad/s</td></tr>
+          <tr><td>Longitud de onda</td><td>λ</td><td class="formula-cell">λ = v·T</td><td class="unit-cell">m</td></tr>
+          <tr><td>Número de onda</td><td>k</td><td class="formula-cell">k = 2π/λ</td><td class="unit-cell">m⁻¹</td></tr>
+          <tr><td>Vel. propagación</td><td>v</td><td class="formula-cell">v = λ/T = λf = ω/k</td><td class="unit-cell">m/s</td></tr>
+          <tr><td>Fase inicial</td><td>φ₀</td><td class="formula-cell">—</td><td class="unit-cell">rad</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reveal">
+      <div class="canvas-wrap">
+        <canvas id="dual-period-canvas" height="280"></canvas>
+        <div class="canvas-label">Doble periodicidad: temporal (periodo T) y espacial (longitud de onda λ)</div>
+      </div>
+
+      <h3>Velocidad y aceleración de vibración</h3>
+      <p>Derivando y(x,t) respecto al tiempo (x fijo) obtenemos la velocidad y aceleración de vibración de cada punto:</p>
+
+      <div class="formula-block">
+        <div class="formula-label">Velocidad de vibración</div>
+        <div class="formula-main">v_vib = ∂y/∂t = A·ω·cos(ωt−kx+φ₀)</div>
+        <div class="formula-desc">v_máx = A·ω</div>
+      </div>
+
+      <div class="formula-block">
+        <div class="formula-label">Aceleración de vibración</div>
+        <div class="formula-main">a = ∂²y/∂t² = −A·ω²·sen(ωt−kx+φ₀)</div>
+        <div class="formula-desc">a = −ω²·y &nbsp; (igual que el MAS)</div>
+      </div>
+
+      <div class="highlight">
+        <p>💡 <strong>Fase de onda:</strong> Puntos en idéntico estado de vibración están <em>en fase</em> (distancia = nλ). Puntos separados por semilongitudes de onda impares están <em>en oposición de fase</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ejemplo resuelto -->
+  <div class="reveal" style="margin-top:3rem">
+    <h3>Ejemplo resuelto</h3>
+    <div class="card">
+      <p><strong>Enunciado:</strong> Onda propagándose en +x, v = 20 m/s, f = 1,25 Hz, A = 20 cm, perturbación máxima en t=0, x=0.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:1rem">
+        <div>
+          <p style="font-size:0.9rem; color:var(--muted)"><strong style="color:var(--text)">Datos:</strong> v=20 m/s, f=1,25 Hz, A=0,2 m</p>
+          <p style="font-size:0.9rem; color:var(--muted)">ω = 2πf = 2π·1,25 = 5π/2 rad/s</p>
+          <p style="font-size:0.9rem; color:var(--muted)">λ = v/f = 20/1,25 = 16 m</p>
+          <p style="font-size:0.9rem; color:var(--muted)">k = 2π/λ = 2π/16 = π/8 m⁻¹</p>
+          <p style="font-size:0.9rem; color:var(--muted)">φ₀ = π/2 rad (para que y(0,0) = A)</p>
+        </div>
+        <div>
+          <div class="formula-block" style="margin:0">
+            <div class="formula-label">Resultado</div>
+            <div class="formula-main" style="font-size:0.95rem">y = 0,2·sen(5πt/2 − πx/8 + π/2) m</div>
+            <div class="formula-main" style="font-size:0.95rem">v_vib = (π/2)·cos(5πt/2 − πx/8 + π/2) m/s</div>
+            <div class="formula-desc">v_máx = A·ω = 0,2·5π/2 = π/2 ≈ 1,57 m/s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ENERGÍA -->
+<section id="energia">
+  <div class="reveal">
+    <div class="section-number">04 — Energía</div>
+    <h2>Intensidad, Potencia<br>y Atenuación</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="reveal">
+      <p>La energía transferida por una onda armónica es proporcional al <strong>cuadrado de la amplitud</strong> y al <strong>cuadrado de la frecuencia</strong>:</p>
+
+      <div class="formula-block">
+        <div class="formula-label">Energía de vibración</div>
+        <div class="formula-main">E = ½kA² = ½mω²A² = 2mπ²f²A²</div>
+        <div class="formula-desc">E ∝ A² ∝ f²</div>
+      </div>
+
+      <div class="formula-block">
+        <div class="formula-label">Intensidad de onda</div>
+        <div class="formula-main">I = E/(t·S) = P/S &nbsp; [W/m²]</div>
+        <div class="formula-desc">Energía por unidad de tiempo y superficie perpendicular</div>
+      </div>
+
+      <h3 style="margin-top:2rem">Atenuación según dimensiones</h3>
+
+      <div class="formula-block">
+        <div class="formula-label">1D — cuerda (sin atenuación)</div>
+        <div class="formula-main">I₁ = I₂ → A₁ = A₂</div>
+        <div class="formula-desc">La amplitud es constante</div>
+      </div>
+
+      <div class="formula-block">
+        <div class="formula-label">2D — onda circular (agua)</div>
+        <div class="formula-main">I = P/(2πr) → I₁/I₂ = r₂/r₁</div>
+        <div class="formula-desc">A₁/A₂ = √(r₂/r₁) &nbsp; — A ∝ 1/√r</div>
+      </div>
+
+      <div class="formula-block">
+        <div class="formula-label">3D — onda esférica (sonido, luz)</div>
+        <div class="formula-main">I = P/(4πr²) → I₁/I₂ = r₂²/r₁²</div>
+        <div class="formula-desc">A₁/A₂ = r₂/r₁ &nbsp; — A ∝ 1/r</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="canvas-wrap">
+        <canvas id="attenuation-canvas" height="280"></canvas>
+        <div class="canvas-label">Atenuación: 1D (sin cambio), 2D (∝ 1/√r), 3D (∝ 1/r)</div>
+      </div>
+
+      <div class="warning" style="margin-top:1rem">
+        En ondas bi y tridimensionales la amplitud disminuye al alejarse del foco. En 3D, si duplicas la distancia, la intensidad se divide entre 4.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FENÓMENOS -->
+<section id="fenomenos">
+  <div class="reveal">
+    <div class="section-number">05 — Fenómenos</div>
+    <h2>Principio de Huygens:<br>Reflexión, Refracción y Difracción</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="reveal">
+    <div class="highlight">
+      <p><strong>Principio de Huygens:</strong> Cada punto de un frente de ondas puede considerarse foco de ondas secundarias con la misma velocidad y frecuencia que la original. La superficie tangente a todas las ondas secundarias en un instante dado es el nuevo frente de ondas.</p>
+    </div>
+  </div>
+
+  <div class="three-col reveal" style="margin-top:2rem">
+    <div class="card">
+      <span class="card-icon">↩️</span>
+      <h3>Reflexión</h3>
+      <p>La onda choca con una superficie que separa dos medios y <strong>retrocede</strong> por el medio original. El ángulo incidente es igual al reflejado (Ley de Snell de reflexión).</p>
+      <div style="margin-top:1rem; font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--accent2)">θᵢ = θᵣ</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">↗️</span>
+      <h3>Refracción</h3>
+      <p>La onda pasa a otro medio con distinta velocidad y <strong>cambia de dirección</strong>. Si v₁ &gt; v₂, el rayo se acerca a la normal.</p>
+      <div style="margin-top:1rem; font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--accent2)">sen(θ₁)/v₁ = sen(θ₂)/v₂</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌊</span>
+      <h3>Difracción</h3>
+      <p>La onda encuentra un orificio u obstáculo del <strong>mismo orden de magnitud que λ</strong> y los nuevos frentes de onda cambian de dirección de propagación.</p>
+      <div style="margin-top:1rem; font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--accent2)">óptima si: tamaño ≈ λ</div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:3rem">
+    <div class="canvas-wrap">
+      <canvas id="phenomena-canvas" height="260"></canvas>
+      <div class="canvas-label">Reflexión (izquierda) · Refracción (centro) · Difracción (derecha)</div>
+    </div>
+  </div>
+
+  <div class="reveal two-col" style="margin-top:2rem">
+    <div>
+      <h3>Demostración de la Ley de Snell (Refracción)</h3>
+      <p>El tiempo que tarda el rayo 2 en recorrer la distancia A es el mismo que el rayo 1' en recorrer B:</p>
+      <div class="formula-block">
+        <div class="formula-label">Ley de Snell — refracción</div>
+        <div class="formula-main">sen(θᵢ)/v₁ = sen(θᵣ)/v₂</div>
+        <div class="formula-desc">La frecuencia no cambia al cambiar de medio, solo λ y v</div>
+      </div>
+    </div>
+    <div>
+      <h3>Demostración de la Ley de reflexión</h3>
+      <p>El tiempo que tarda el rayo 2 en recorrer B es el mismo que el rayo 1' en recorrer A (mismo medio, misma velocidad):</p>
+      <div class="formula-block">
+        <div class="formula-label">Ley de reflexión</div>
+        <div class="formula-main">θᵢncidente = θᵣeflejado</div>
+        <div class="formula-desc">Rayo incidente, reflejado y normal: coplanares</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SONIDO -->
+<section id="sonido">
+  <div class="reveal">
+    <div class="section-number">06 — El Sonido</div>
+    <h2>Cualidades y Sensación<br>Sonora</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="reveal">
+      <p>El <strong>sonido</strong> es una perturbación mecánica originada por un objeto que vibra; se propaga por medios gaseosos, líquidos o sólidos en forma de <strong>ondas longitudinales tridimensionales</strong>.</p>
+      <p>Las ondas sonoras consisten en <strong>compresiones y dilataciones</strong> del medio producidas por un foco con movimiento vibratorio.</p>
+
+      <div class="formula-block">
+        <div class="formula-label">Rango de frecuencias audibles</div>
+        <div class="formula-main">20 Hz &lt; f_audible &lt; 20 000 Hz</div>
+        <div class="formula-desc">Infrasonido: &lt; 20 Hz (terremotos, ballenas) · Ultrasonido: &gt; 20 kHz (sonar, ecografía)</div>
+      </div>
+
+      <h3>Velocidad del sonido en distintos medios</h3>
+
+      <div class="formula-block">
+        <div class="formula-label">En el aire (gas ideal)</div>
+        <div class="formula-main">v = √(γRT/M) ≈ 347 m/s (a 25°C)</div>
+        <div class="formula-desc">γ = 1,4 (coef. adiabático) · R = 8,31 J/(mol·K) · M = 29·10⁻³ kg/mol</div>
+      </div>
+
+      <div class="formula-block">
+        <div class="formula-label">En el agua</div>
+        <div class="formula-main">v = √(B/ρ) ≈ 1500 m/s</div>
+        <div class="formula-desc">B: módulo volumétrico · ρ: densidad</div>
+      </div>
+
+      <div class="formula-block">
+        <div class="formula-label">En un sólido (acero)</div>
+        <div class="formula-main">v = √(Y/ρ) ≈ 5100 m/s</div>
+        <div class="formula-desc">Y: módulo de Young · El sonido va más rápido en sólidos</div>
+      </div>
+
+      <div class="highlight">
+        <p>🎯 El sonido se transmite a mayor velocidad en <strong>sólidos &gt; líquidos &gt; gases</strong>.</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="canvas-wrap">
+        <canvas id="sound-canvas" height="200"></canvas>
+        <div class="canvas-label">Onda sonora longitudinal — zonas de compresión y rarefacción</div>
+      </div>
+
+      <h3 style="margin-top:1.5rem">Las tres cualidades del sonido</h3>
+
+      <div class="card" style="margin-top:1rem; margin-bottom:1rem">
+        <h3 style="margin-top:0">🎵 Tono (o altura)</h3>
+        <p style="font-size:0.95rem">Relacionado con la <strong>frecuencia</strong>. A mayor frecuencia, sonido más agudo. Los sonidos agudos transportan más energía: E = 2mπ²f²A².</p>
+        <div style="margin-top:0.8rem; font-family:'DM Mono', monospace; font-size:0.75rem; color:var(--muted)">
+          grave → f baja &nbsp;|&nbsp; agudo → f alta
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <h3 style="margin-top:0">🔈 Intensidad sonora</h3>
+        <p style="font-size:0.95rem">Relacionada con la <strong>amplitud</strong> y la <strong>energía</strong>. Depende de la potencia de la fuente y la distancia al receptor.</p>
+        <div style="margin-top:0.8rem; font-family:'DM Mono', monospace; font-size:0.75rem; color:var(--muted)">
+          I₀ = 10⁻¹² W/m² (umbral audición) &nbsp;|&nbsp; 1 W/m² (umbral dolor)
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">🎻 Timbre</h3>
+        <p style="font-size:0.95rem">Permite distinguir fuentes con igual frecuencia y amplitud. Está relacionado con la <strong>forma de la onda</strong> (suma de armónicos). El diapasón produce una onda perfectamente sinusoidal.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decibelios -->
+  <div class="reveal" style="margin-top:3rem">
+    <h3>Escala Decibélica — Sensación Sonora</h3>
+    <div class="two-col">
+      <div>
+        <p>La relación entre sensación sonora e intensidad es <strong>logarítmica</strong>. Se utiliza la escala en decibelios:</p>
+
+        <div class="formula-block">
+          <div class="formula-label">Nivel de intensidad sonora</div>
+          <div class="formula-main">β = 10·log(I/I₀) &nbsp; (dB)</div>
+          <div class="formula-desc">I₀ = 10⁻¹² W/m² (umbral de audición a 1000 Hz)</div>
+        </div>
+
+        <div class="formula-block">
+          <div class="formula-label">Intensidad a partir de decibelios</div>
+          <div class="formula-main">I = I₀·10^(β/10)</div>
+          <div class="formula-desc">Una intensidad 100× mayor → +20 dB</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="canvas-wrap">
+          <canvas id="db-canvas" height="200"></canvas>
+          <div class="canvas-label">Escala de decibelios — niveles de referencia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fenómenos sonoros -->
+  <div class="reveal" style="margin-top:3rem">
+    <h3>Fenómenos asociados al sonido</h3>
+    <div class="three-col">
+      <div class="card">
+        <span class="card-icon">🏔️</span>
+        <h3>Eco</h3>
+        <p>Reflexión en la que se distingue el sonido incidente del reflejado. El intervalo mínimo para captarlo es 0,1 s, lo que implica una distancia mínima al obstáculo de <strong>17 m</strong>.</p>
+        <div style="margin-top:0.8rem; font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--accent2)">d = v·t = 340·0,1 = 34 m → 17 m</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏛️</span>
+        <h3>Reverberación</h3>
+        <p>Reflexión del sonido en la que <strong>no se distingue</strong> el sonido incidente del reflejado. Ocurre en espacios cerrados con paredes reflectantes.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⛈️</span>
+        <h3>Refracción atmosférica</h3>
+        <p>El estruendo llega por dos caminos: el directo (capa fría, horizontal) y el curvo (capas altas más cálidas, mayor velocidad). La refracción obliga a la onda a seguir la trayectoria curva.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla resumen -->
+  <div class="reveal" style="margin-top:3rem">
+    <h3>Tabla Resumen — Fórmulas del Movimiento Ondulatorio</h3>
+    <table class="data-table">
+      <thead><tr><th>Concepto</th><th>Expresión</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td>Ecuación de onda (+x)</td><td class="formula-cell">y(x,t) = A·sen(ωt − kx + φ₀)</td><td class="unit-cell">signo + para −x</td></tr>
+        <tr><td>Velocidad de propagación</td><td class="formula-cell">v = λ/T = λ·f = ω/k</td><td class="unit-cell">depende del medio</td></tr>
+        <tr><td>Número de onda</td><td class="formula-cell">k = 2π/λ</td><td class="unit-cell">rad/m</td></tr>
+        <tr><td>Vel. vibración (punto)</td><td class="formula-cell">v_vib = A·ω·cos(ωt−kx+φ₀)</td><td class="unit-cell">v_máx = Aω</td></tr>
+        <tr><td>Aceleración vibración</td><td class="formula-cell">a = −Aω²·sen(ωt−kx+φ₀) = −ω²y</td><td class="unit-cell">igual que MAS</td></tr>
+        <tr><td>Energía de onda</td><td class="formula-cell">E = 2mπ²f²A²</td><td class="unit-cell">E ∝ A² ∝ f²</td></tr>
+        <tr><td>Intensidad onda 3D</td><td class="formula-cell">I = P/(4πr²)</td><td class="unit-cell">W/m²</td></tr>
+        <tr><td>Intensidad onda 2D</td><td class="formula-cell">I = P/(2πr)</td><td class="unit-cell">W/m²</td></tr>
+        <tr><td>Nivel sonoro</td><td class="formula-cell">β = 10·log(I/I₀)</td><td class="unit-cell">dB, I₀ = 10⁻¹² W/m²</td></tr>
+        <tr><td>Sonido en aire</td><td class="formula-cell">v = √(γRT/M) ≈ 347 m/s</td><td class="unit-cell">a 25°C, γ=1,4</td></tr>
+        <tr><td>Ley de Snell (refrac.)</td><td class="formula-cell">sen(θ₁)/v₁ = sen(θ₂)/v₂</td><td class="unit-cell">conserva frecuencia</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div>Física · 2º Bachillerato · Movimiento Ondulatorio</div>
+  <div><a href="index.html">← Volver al inicio</a></div>
+  <div>Portafolio — Ángel González · Curso 2025–2026</div>
+</footer>
+
+<script>
+const clr = {
+  accent: '#a07ef0',
+  yellow: '#f0c040',
+  blue: '#60c8f0',
+  muted: '#2a3545',
+  text: '#d8e0f0',
+  surface: '#111520',
+  white: '#ffffff'
+};
+
+function setupCanvas(id) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return null;
+  const ctx = canvas.getContext('2d');
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width - 48;
+  canvas.height = parseInt(canvas.getAttribute('height'));
+  return { canvas, ctx };
+}
+
+// ── HERO CANVAS ─────────────────────────────────────────────────────────
+(function heroCanvas() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+
+  function resize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const cx = W * 0.25, cy = H / 2;
+
+    // Expanding circular wavefronts
+    const numWaves = 7;
+    const speed = 40;
+    const maxR = Math.sqrt(W * W + H * H);
+    for (let i = 0; i < numWaves; i++) {
+      const r = ((t * speed + i * (maxR / numWaves)) % maxR);
+      const alpha = 1 - r / maxR;
+      ctx.strokeStyle = `rgba(160,126,240,${alpha * 0.5})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Source point
+    ctx.fillStyle = clr.accent;
+    ctx.shadowColor = clr.accent;
+    ctx.shadowBlur = 15;
+    ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // Traveling wave (profile)
+    ctx.strokeStyle = 'rgba(96,200,240,0.7)';
+    ctx.lineWidth = 2;
+    const waveX0 = cx + 20;
+    ctx.beginPath();
+    for (let x = waveX0; x < W; x++) {
+      const env = Math.exp(-(x - waveX0) / (W * 0.35));
+      const phase = (x - waveX0) * 0.03 - t * 1.2;
+      const y = cy + H * 0.28 * env * Math.sin(phase);
+      x === waveX0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    t += 0.022;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── TYPES CANVAS ─────────────────────────────────────────────────────────
+(function typesCanvas() {
+  const c = setupCanvas('types-canvas');
+  if (!c) return;
+  const { canvas, ctx } = c;
+  const W = canvas.width, H = canvas.height;
+  let t = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const half = W / 2;
+
+    // Labels
+    ctx.fillStyle = clr.accent;
+    ctx.font = "11px 'DM Mono', monospace";
+    ctx.fillText('LONGITUDINAL', 10, 14);
+    ctx.fillStyle = clr.blue;
+    ctx.fillText('TRANSVERSAL', half + 10, 14);
+
+    // Divider
+    ctx.strokeStyle = 'rgba(160,126,240,0.2)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(half, 0); ctx.lineTo(half, H); ctx.stroke();
+
+    // Longitudinal wave (particles)
+    const nPart = 22, cy = H / 2;
+    for (let i = 0; i < nPart; i++) {
+      const baseX = 15 + i * (half - 20) / nPart;
+      const dx = 10 * Math.sin(i * 0.7 - t * 1.5);
+      const x = baseX + dx;
+      ctx.fillStyle = `rgba(160,126,240,${0.5 + 0.5 * Math.abs(Math.sin(i * 0.7 - t * 1.5))})`;
+      ctx.beginPath(); ctx.arc(x, cy, 5, 0, Math.PI * 2); ctx.fill();
+    }
+    // Arrow for propagation direction
+    ctx.strokeStyle = clr.yellow;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(10, H - 18); ctx.lineTo(half - 20, H - 18); ctx.stroke();
+    ctx.fillStyle = clr.yellow;
+    ctx.beginPath(); ctx.moveTo(half - 15, H - 23); ctx.lineTo(half - 5, H - 18); ctx.lineTo(half - 15, H - 13); ctx.fill();
+    ctx.fillStyle = clr.yellow;
+    ctx.font = "9px 'DM Mono'";
+    ctx.fillText('propagación →', 10, H - 5);
+
+    // Transversal wave
+    ctx.strokeStyle = clr.blue;
+    ctx.lineWidth = 2;
+    ctx.shadowColor = clr.blue;
+    ctx.shadowBlur = 5;
+    ctx.beginPath();
+    for (let x = half + 10; x < W - 10; x++) {
+      const phase = (x - half) * 0.045 - t * 1.5;
+      const y = cy + (H * 0.3) * Math.sin(phase);
+      x === half + 10 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    // Vertical vibration arrow
+    ctx.strokeStyle = clr.yellow;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(half + 30, H * 0.15); ctx.lineTo(half + 30, H * 0.85); ctx.stroke();
+    ctx.fillStyle = clr.yellow;
+    ctx.font = "9px 'DM Mono'";
+    ctx.fillText('↕ vibración', half + 12, H - 5);
+
+    t += 0.025;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── WAVE TRAVEL CANVAS ──────────────────────────────────────────────────
+(function waveTravelCanvas() {
+  const c = setupCanvas('wave-travel-canvas');
+  if (!c) return;
+  const { canvas, ctx } = c;
+  const W = canvas.width, H = canvas.height;
+  const cy = H / 2;
+  let t = 0;
+  const nParticles = 18;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Axis
+    ctx.strokeStyle = 'rgba(160,126,240,0.2)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy); ctx.stroke();
+
+    // Particles
+    for (let i = 0; i < nParticles; i++) {
+      const px = 30 + i * (W - 60) / (nParticles - 1);
+      const phase = i * (2 * Math.PI / 5) - t * 1.5;
+      const py = cy + (H * 0.3) * Math.sin(phase);
+      // Vertical dashed lines
+      ctx.strokeStyle = 'rgba(160,126,240,0.1)';
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+      ctx.setLineDash([]);
+      // Particle
+      const phase_n = (phase % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const col = phase_n < Math.PI ? clr.accent : clr.blue;
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Wave envelope
+    ctx.strokeStyle = 'rgba(160,126,240,0.5)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    for (let x = 20; x < W - 20; x++) {
+      const y = cy - (H * 0.3) * Math.sin((x - 20) / (W - 40) * 2 * Math.PI * 2.5 - t * 1.5);
+      x === 20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // λ label
+    ctx.strokeStyle = clr.yellow;
+    ctx.lineWidth = 1;
+    const lambdaW = (W - 60) / (nParticles - 1) * 5;
+    ctx.beginPath(); ctx.moveTo(30, H - 15); ctx.lineTo(30 + lambdaW, H - 15); ctx.stroke();
+    ctx.fillStyle = clr.yellow;
+    ctx.font = "10px 'DM Mono'"; ctx.fillText('λ', 30 + lambdaW / 2 - 4, H - 3);
+
+    t += 0.025;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── DUAL PERIOD CANVAS ──────────────────────────────────────────────────
+(function dualPeriodCanvas() {
+  const c = setupCanvas('dual-period-canvas');
+  if (!c) return;
+  const { canvas, ctx } = c;
+  const W = canvas.width, H = canvas.height;
+  const pad = 30, A = H * 0.3;
+
+  // Static draw (two panels)
+  const halfH = H / 2;
+
+  // Top panel: x fixed, show t-periodicity
+  const cy1 = halfH * 0.5;
+  ctx.fillStyle = clr.muted; ctx.font = "10px 'DM Mono'";
+  ctx.fillText('periodicidad temporal (x=cte)', 5, 12);
+
+  ctx.strokeStyle = 'rgba(160,126,240,0.2)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, cy1); ctx.lineTo(W - 10, cy1); ctx.stroke();
+
+  ctx.strokeStyle = clr.accent; ctx.lineWidth = 2;
+  ctx.shadowColor = clr.accent; ctx.shadowBlur = 5;
+  ctx.beginPath();
+  for (let x = pad; x < W - 10; x++) {
+    const phase = (x - pad) / (W - pad - 10) * 4 * Math.PI;
+    const y = cy1 - A * 0.75 * Math.sin(phase);
+    x === pad ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // T markers
+  const Tw = (W - pad - 10) / 2;
+  [pad + Tw, pad + Tw * 2].forEach(px => {
+    ctx.strokeStyle = 'rgba(240,192,64,0.5)'; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(px, cy1 - A * 0.75 - 8); ctx.lineTo(px, cy1 + A * 0.75 + 8); ctx.stroke();
+    ctx.setLineDash([]);
+  });
+  ctx.strokeStyle = clr.yellow; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, cy1 + A * 0.75 + 14); ctx.lineTo(pad + Tw, cy1 + A * 0.75 + 14); ctx.stroke();
+  ctx.fillStyle = clr.yellow; ctx.font = "10px 'DM Mono'"; ctx.fillText('T', pad + Tw / 2 - 4, cy1 + A * 0.75 + 26);
+  ctx.fillText('t →', W - 25, cy1 + 4);
+
+  // Bottom panel: t fixed, show x-periodicity
+  const cy2 = halfH + halfH * 0.5;
+  ctx.fillStyle = clr.muted; ctx.font = "10px 'DM Mono'";
+  ctx.fillText('periodicidad espacial (t=cte)', 5, halfH + 12);
+
+  ctx.strokeStyle = 'rgba(96,200,240,0.2)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, cy2); ctx.lineTo(W - 10, cy2); ctx.stroke();
+
+  ctx.strokeStyle = clr.blue; ctx.lineWidth = 2;
+  ctx.shadowColor = clr.blue; ctx.shadowBlur = 5;
+  ctx.beginPath();
+  for (let x = pad; x < W - 10; x++) {
+    const phase = (x - pad) / (W - pad - 10) * 4 * Math.PI;
+    const y = cy2 - A * 0.75 * Math.sin(phase + 0.5);
+    x === pad ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // λ markers
+  [pad + Tw, pad + Tw * 2].forEach(px => {
+    ctx.strokeStyle = 'rgba(240,192,64,0.5)'; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(px, cy2 - A * 0.75 - 8); ctx.lineTo(px, cy2 + A * 0.75 + 8); ctx.stroke();
+    ctx.setLineDash([]);
+  });
+  ctx.strokeStyle = clr.yellow; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, cy2 + A * 0.75 + 14); ctx.lineTo(pad + Tw, cy2 + A * 0.75 + 14); ctx.stroke();
+  ctx.fillStyle = clr.yellow; ctx.font = "11px 'DM Mono'"; ctx.fillText('λ', pad + Tw / 2 - 4, cy2 + A * 0.75 + 26);
+  ctx.fillText('x →', W - 25, cy2 + 4);
+})();
+
+// ── ATTENUATION CANVAS ──────────────────────────────────────────────────
+(function attenCanvas() {
+  const c = setupCanvas('attenuation-canvas');
+  if (!c) return;
+  const { canvas, ctx } = c;
+  const W = canvas.width, H = canvas.height;
+  let t = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const thirdW = W / 3;
+    const colors = [clr.accent, clr.blue, clr.yellow];
+    const labels = ['1D: A constante', '2D: A ∝ 1/√r', '3D: A ∝ 1/r'];
+    const envFns = [() => 1, (r, max) => Math.pow(1 - r / max, 0.5), (r, max) => 1 - r / max];
+
+    for (let panel = 0; panel < 3; panel++) {
+      const px0 = panel * thirdW + 10;
+      const cy = H / 2;
+      const maxR = thirdW - 20;
+
+      ctx.fillStyle = colors[panel];
+      ctx.font = "9px 'DM Mono'"; ctx.fillText(labels[panel], px0, 13);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(px0, cy); ctx.lineTo(px0 + maxR, cy); ctx.stroke();
+
+      ctx.strokeStyle = colors[panel];
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 0; x < maxR; x++) {
+        const r = x / maxR;
+        const env = Math.max(0, 1 - (panel === 1 ? Math.sqrt(r) : panel === 2 ? r : 0));
+        const amp = (H * 0.32) * env;
+        const phase = x * 0.07 - t * 1.5;
+        const y = cy + amp * Math.sin(phase);
+        x === 0 ? ctx.moveTo(px0 + x, y) : ctx.lineTo(px0 + x, y);
+      }
+      ctx.stroke();
+
+      // Envelope
+      ctx.strokeStyle = `rgba(240,192,64,0.3)`;
+      ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      for (let x = 0; x < maxR; x++) {
+        const r = x / maxR;
+        const env = Math.max(0, 1 - (panel === 1 ? Math.sqrt(r) : panel === 2 ? r : 0));
+        const amp = (H * 0.32) * env;
+        x === 0 ? ctx.moveTo(px0 + x, cy - amp) : ctx.lineTo(px0 + x, cy - amp);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+
+      // Dividers
+      if (panel < 2) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo((panel + 1) * thirdW, 0); ctx.lineTo((panel + 1) * thirdW, H); ctx.stroke();
+      }
+    }
+    t += 0.025;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── PHENOMENA CANVAS ────────────────────────────────────────────────────
+(function phenomenaCanvas() {
+  const c = setupCanvas('phenomena-canvas');
+  if (!c) return;
+  const { canvas, ctx } = c;
+  const W = canvas.width, H = canvas.height;
+  let t = 0;
+  const third = W / 3;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // ─ Panel 1: Reflexión ─
+    const p1 = 0, surfY = H * 0.55;
+    ctx.fillStyle = clr.muted;
+    ctx.font = "9px 'DM Mono'"; ctx.fillText('REFLEXIÓN', p1 + 5, 12);
+
+    // Surface
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p1, surfY); ctx.lineTo(p1 + third, surfY); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    ctx.fillRect(p1, surfY, third, H - surfY);
+
+    // Incident rays
+    const numRays = 5;
+    for (let i = 0; i < numRays; i++) {
+      const x = p1 + 10 + i * (third - 20) / (numRays - 1);
+      const y0 = 20 + (t * 40 + i * 20) % (surfY - 20);
+      const alpha = 1 - y0 / surfY;
+      ctx.strokeStyle = `rgba(160,126,240,${0.7 * alpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x - y0 * 0.3, 20); ctx.lineTo(x, surfY); ctx.stroke();
+      // Reflected
+      ctx.strokeStyle = `rgba(96,200,240,${0.7 * alpha})`;
+      ctx.beginPath(); ctx.moveTo(x, surfY); ctx.lineTo(x + y0 * 0.3, 20); ctx.stroke();
+    }
+
+    // ─ Panel 2: Refracción ─
+    const p2 = third;
+    ctx.fillStyle = clr.muted; ctx.font = "9px 'DM Mono'"; ctx.fillText('REFRACCIÓN', p2 + 5, 12);
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p2, surfY); ctx.lineTo(p2 + third, surfY); ctx.stroke();
+    ctx.fillStyle = 'rgba(96,200,240,0.04)'; ctx.fillRect(p2, surfY, third, H - surfY);
+
+    for (let i = 0; i < numRays; i++) {
+      const x = p2 + 10 + i * (third - 20) / (numRays - 1);
+      const y0 = 20 + (t * 40 + i * 20) % (surfY - 20);
+      const alpha = 1 - y0 / surfY;
+      ctx.strokeStyle = `rgba(160,126,240,${0.7 * alpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x - y0 * 0.3, 20); ctx.lineTo(x, surfY); ctx.stroke();
+      // Refracted (steeper, slower medium)
+      ctx.strokeStyle = `rgba(240,192,64,${0.7 * alpha})`;
+      ctx.beginPath(); ctx.moveTo(x, surfY); ctx.lineTo(x + y0 * 0.15, surfY + (H - surfY) * 0.7); ctx.stroke();
+    }
+
+    // ─ Panel 3: Difracción ─
+    const p3 = third * 2;
+    ctx.fillStyle = clr.muted; ctx.font = "9px 'DM Mono'"; ctx.fillText('DIFRACCIÓN', p3 + 5, 12);
+
+    // Wall with gap
+    const wallY = H * 0.45;
+    const gapW = 20, wallCx = p3 + third / 2;
+    ctx.fillStyle = 'rgba(160,126,240,0.2)';
+    ctx.fillRect(p3, wallY - 3, wallCx - gapW / 2 - p3, 6);
+    ctx.fillRect(wallCx + gapW / 2, wallY - 3, p3 + third - (wallCx + gapW / 2), 6);
+
+    // Incoming parallel waves
+    const numWavesIn = 4;
+    for (let i = 0; i < numWavesIn; i++) {
+      const yOff = ((t * 25 + i * 12) % (wallY - 20));
+      const alpha = Math.min(1, yOff / 30);
+      ctx.strokeStyle = `rgba(160,126,240,${0.5 * alpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(p3 + 5, wallY - yOff);
+      ctx.lineTo(wallCx - gapW / 2, wallY - yOff);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(wallCx + gapW / 2, wallY - yOff);
+      ctx.lineTo(p3 + third - 5, wallY - yOff);
+      ctx.stroke();
+    }
+
+    // Diffracted circular waves from gap
+    const numDiff = 5;
+    const maxRd = H * 0.55;
+    for (let i = 0; i < numDiff; i++) {
+      const r = ((t * 25 + i * (maxRd / numDiff)) % maxRd);
+      const alpha = (1 - r / maxRd) * 0.7;
+      ctx.strokeStyle = `rgba(240,192,64,${alpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(wallCx, wallY, r, 0, Math.PI);
+      ctx.stroke();
+    }
+
+    t += 0.02;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── SOUND CANVAS ────────────────────────────────────────────────────────
+(function soundCanvas() {
+  const c = setupCanvas('sound-canvas');
+  if (!c) return;
+  const { canvas, ctx } = c;
+  const W = canvas.width, H = canvas.height;
+  let t = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const cy = H / 2;
+    const nPart = 40;
+
+    for (let i = 0; i < nPart; i++) {
+      const baseX = 20 + i * (W - 40) / (nPart - 1);
+      const phase = i * 0.5 - t * 2;
+      const dx = 14 * Math.sin(phase);
+      const x = baseX + dx;
+      // Color by compression/rarefaction
+      const compression = 0.5 + 0.5 * Math.sin(phase);
+      const r = Math.round(96 + compression * 64);
+      const g = Math.round(126 + compression * 80);
+      const b = Math.round(240);
+      ctx.fillStyle = `rgba(${r},${g},${b},${0.4 + 0.6 * compression})`;
+      const size = 5 + 3 * compression;
+      ctx.beginPath(); ctx.arc(x, cy, size, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Wave label
+    ctx.fillStyle = 'rgba(160,126,240,0.5)';
+    ctx.font = "9px 'DM Mono'";
+    ctx.fillText('compresión', 30, H - 8);
+    ctx.fillStyle = 'rgba(96,126,240,0.5)';
+    ctx.fillText('rarefacción', W - 95, H - 8);
+
+    // Arrow
+    ctx.strokeStyle = clr.yellow; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(W * 0.3, 15); ctx.lineTo(W * 0.7, 15); ctx.stroke();
+    ctx.fillStyle = clr.yellow;
+    ctx.beginPath(); ctx.moveTo(W * 0.7, 10); ctx.lineTo(W * 0.7 + 10, 15); ctx.lineTo(W * 0.7, 20); ctx.fill();
+    ctx.font = "9px 'DM Mono'"; ctx.fillText('propagación →', W * 0.3 + 5, 11);
+
+    t += 0.03;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── DB CANVAS ───────────────────────────────────────────────────────────
+(function dbCanvas() {
+  const c = setupCanvas('db-canvas');
+  if (!c) return;
+  const { canvas, ctx } = c;
+  const W = canvas.width, H = canvas.height;
+
+  const levels = [
+    { dB: 0, label: 'Umbral audición', col: '#4ef0c0' },
+    { dB: 30, label: 'Susurro', col: '#70d8c0' },
+    { dB: 60, label: 'Conversación', col: '#a07ef0' },
+    { dB: 80, label: 'Tráfico intenso', col: '#f0c040' },
+    { dB: 100, label: 'Martillo neumático', col: '#f09040' },
+    { dB: 120, label: 'Umbral del dolor', col: '#f06060' },
+  ];
+
+  const maxDB = 130;
+  const barH = (H - 20) / levels.length - 4;
+
+  levels.forEach((lv, i) => {
+    const y = 10 + i * (barH + 4);
+    const barW = (lv.dB / maxDB) * (W - 120);
+
+    // Bar
+    ctx.fillStyle = lv.col + '30';
+    ctx.fillRect(80, y, barW, barH);
+    ctx.fillStyle = lv.col;
+    ctx.fillRect(80, y, barW, 3);
+
+    // Labels
+    ctx.fillStyle = 'rgba(220,232,240,0.7)';
+    ctx.font = "9px 'DM Mono'";
+    ctx.fillText(lv.label, 0, y + barH * 0.65);
+    ctx.fillStyle = lv.col;
+    ctx.fillText(lv.dB + ' dB', 80 + barW + 5, y + barH * 0.65);
+  });
+})();
+
+// ── SCROLL REVEAL ────────────────────────────────────────────────────────
+const observer = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
